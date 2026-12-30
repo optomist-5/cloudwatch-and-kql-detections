@@ -1,0 +1,17 @@
+// Break-glass admin account login outside a scheduled test window
+// MITRE ATT&CK: T1078.004 (Cloud Accounts)
+
+let BreakGlassAccounts = dynamic([
+    "bg-admin-01@example-corp.internal",
+    "bg-admin-02@example-corp.internal"
+]);
+let ScheduledDrills = externaldata(UserPrincipalName: string, WindowStartUtc: datetime, WindowEndUtc: datetime, TicketId: string)
+    [@"https://storage.example-corp.internal/watchlists/breakglass_drills.csv"] with (format="csv", ignoreFirstRecord=true);
+SigninLogs
+| where TimeGenerated > ago(1h)
+| where UserPrincipalName in~ (BreakGlassAccounts)
+| join kind=leftanti (
+    ScheduledDrills
+    | where now() between (WindowStartUtc .. WindowEndUtc)
+) on UserPrincipalName
+| project TimeGenerated, UserPrincipalName, IPAddress, AppDisplayName, ResultType, ConditionalAccessStatus, CorrelationId

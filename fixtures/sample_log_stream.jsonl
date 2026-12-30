@@ -1,0 +1,6 @@
+{"event_type": "SigninLogs", "timestamp": "2026-12-29T14:05:00Z", "upn": "bg-admin-01@example-corp.internal", "ip": "198.51.100.44", "approved_drill": false}
+{"event_type": "SigninLogs", "timestamp": "2026-12-29T14:10:00Z", "upn": "bg-admin-02@example-corp.internal", "ip": "203.0.113.10", "approved_drill": true}
+{"event_type": "AuditLogs", "timestamp": "2026-12-29T15:00:00Z", "operation": "Consent to application", "actor": "m.patel@example-corp.internal", "scopes": ["Mail.ReadWrite", "User.Read"], "approved_automation": false}
+{"event_type": "AuditLogs", "timestamp": "2026-12-29T15:05:00Z", "operation": "Consent to application", "actor": "j.chen@example-corp.internal", "scopes": ["User.Read"], "approved_automation": false}
+{"event_type": "DnsEvents", "timestamp": "2026-12-29T16:00:00Z", "client_ip": "10.20.30.15", "qtype": "TXT", "parent_domain": "cdn-sync-check.example", "txt_count_15m": 64, "distinct_subdomains": 58, "max_label_len": 48, "benign_prefix": false}
+{"event_type": "DnsEvents", "timestamp": "2026-12-29T16:00:00Z", "client_ip": "10.20.30.99", "qtype": "TXT", "parent_domain": "example-corp.internal", "txt_count_15m": 120, "distinct_subdomains": 2, "max_label_len": 14, "benign_prefix": true}

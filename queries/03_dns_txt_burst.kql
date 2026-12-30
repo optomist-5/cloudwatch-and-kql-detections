@@ -1,0 +1,14 @@
+// High volume of long DNS TXT lookups to a single domain (excluding email/ACME records)
+// MITRE ATT&CK: T1071.004 (DNS)
+
+let NormalTxtPrefixes = dynamic(["_dmarc.", "_domainkey.", "_acme-challenge.", "_spf."]);
+DnsEvents
+| where TimeGenerated > ago(1h)
+| where QueryType == "TXT"
+| where not(Name has_any (NormalTxtPrefixes))
+| extend Labels = split(Name, ".")
+| extend FirstLabelLength = strlen(tostring(Labels[0]))
+| extend BaseDomain = strcat(tostring(Labels[-2]), ".", tostring(Labels[-1]))
+| summarize TxtCount = count(), MaxLabelLen = max(FirstLabelLength), UniqueNames = dcount(Name)
+  by ClientIP, BaseDomain, bin(TimeGenerated, 15m)
+| where TxtCount >= 40 and UniqueNames >= 25 and MaxLabelLen >= 32

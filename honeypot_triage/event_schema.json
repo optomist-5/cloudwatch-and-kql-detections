@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LabDecoyEvent",
+  "type": "object",
+  "required": ["timestamp_utc", "sensor_zone", "source_scope", "src_ip", "protocol", "attck_technique"],
+  "properties": {
+    "timestamp_utc": { "type": "string" },
+    "sensor_zone": { "type": "string", "enum": ["dmz-isolated", "internal-canary-vlan"] },
+    "source_scope": { "type": "string", "enum": ["external", "internal"] },
+    "src_ip": { "type": "string" },
+    "protocol": { "type": "string", "enum": ["ssh", "smb", "http", "rdp"] },
+    "attck_technique": { "type": "string" },
+    "attempts_15m": { "type": "integer", "minimum": 1 },
+    "seen_in_idp_logs": { "type": "boolean" }
+  }
+}

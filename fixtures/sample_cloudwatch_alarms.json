@@ -1,0 +1,57 @@
+{
+  "MetricAlarms": [
+    {
+      "AlarmName": "prod-api-cpu-spike-noisy",
+      "Namespace": "AWS/EC2",
+      "MetricName": "CPUUtilization",
+      "EvaluationPeriods": 1,
+      "DatapointsToAlarm": 1,
+      "Period": 60,
+      "TreatMissingData": "breaching",
+      "AlarmActions": [
+        "arn:aws:sns:us-west-2:123456789012:secops-pager"
+      ],
+      "Tags": []
+    },
+    {
+      "AlarmName": "secops-iam-root-activity-tuned",
+      "Namespace": "CloudTrailMetrics",
+      "MetricName": "RootAccountUsageCount",
+      "EvaluationPeriods": 1,
+      "DatapointsToAlarm": 1,
+      "Period": 300,
+      "TreatMissingData": "notBreaching",
+      "AlarmActions": [
+        "arn:aws:sns:us-west-2:123456789012:secops-pager"
+      ],
+      "Tags": [
+        {
+          "Key": "Owner",
+          "Value": "secops-queue"
+        },
+        {
+          "Key": "Runbook",
+          "Value": "docs/root-usage-check.md"
+        }
+      ]
+    },
+    {
+      "AlarmName": "waf-4xx-burst-unowned",
+      "Namespace": "AWS/WAFV2",
+      "MetricName": "BlockedRequests",
+      "EvaluationPeriods": 5,
+      "DatapointsToAlarm": 4,
+      "Period": 60,
+      "TreatMissingData": "notBreaching",
+      "AlarmActions": [
+        "arn:aws:sns:us-west-2:123456789012:secops-pager"
+      ],
+      "Tags": [
+        {
+          "Key": "Owner",
+          "Value": "edge-team"
+        }
+      ]
+    }
+  ]
+}
